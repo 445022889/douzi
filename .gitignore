@@ -1,0 +1,17 @@
+node_modules
+.next
+data/*.sqlite
+data/*.sqlite-*
+.doubao_*.html
+.doubao_assets
+.env*.local
+dist
+dist-resources
+runtime-resources
+data/
+!data/.gitkeep
+tmp-*
+winui/bin/
+winui/obj/
+winui-build.log
+doubao-test.json

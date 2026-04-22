@@ -1,0 +1,64 @@
+{
+  "name": "doubao-account-manager",
+  "version": "1.0.11",
+  "description": "豆包多账号 Cookie 管理与 Electron 桌面客户端",
+  "author": "OpenAI Codex",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed:test": "node scripts/import-test-cookie.mjs",
+    "desktop:dev": "node electron/dev.mjs",
+    "desktop:start": "node electron/run.mjs",
+    "prepare:standalone": "node scripts/prepare-standalone.mjs",
+    "dist:win": "npm run build && npm run prepare:standalone && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^37.2.1",
+    "electron-builder": "^25.1.8",
+    "next": "16.2.4",
+    "playwright-core": "^1.59.1",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "build": {
+    "appId": "com.doubao.manager.desktop",
+    "productName": "豆包账号客户端",
+    "directories": {
+      "output": "dist",
+      "buildResources": "electron/assets"
+    },
+    "files": [
+      "electron/**/*",
+      "lib/**/*",
+      "package.json",
+      "next.config.mjs"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime-resources/next-standalone",
+        "to": "next-standalone"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/assets/doubao_avatar.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

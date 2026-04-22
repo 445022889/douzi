@@ -1,0 +1,152 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' data: https://www.doubao.com https://*.doubao.com https://*.byteimg.com https://*.doubaoimg.com https://*.ibytedtos.com http://127.0.0.1:3210; img-src * data: blob:; media-src * data: blob:; frame-src https://www.doubao.com https://*.doubao.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src *;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>豆包账号客户端</title>
+    <link rel="stylesheet" href="./shell.css" />
+  </head>
+  <body>
+    <div class="appShell">
+      <aside class="sidebar">
+        <div class="brandRow">
+          <div class="brandWrap">
+            <div class="brandMark"></div>
+            <span class="brandText">豆子</span>
+          </div>
+        </div>
+
+        <nav class="navList">
+          <button class="navItem active" id="home-nav" type="button">
+            <span class="navIcon home"></span>
+            <span>首页</span>
+          </button>
+        </nav>
+
+        <div class="accountList" id="account-list"></div>
+      </aside>
+
+      <main class="mainArea">
+        <header class="topChrome">
+          <div class="tabsBarWrap">
+            <button class="tabsScrollButton" id="tabs-scroll-left" type="button" title="&#21521;&#24038;&#28378;&#21160;&#26631;&#31614;">&lsaquo;</button>
+            <div class="tabsBar" id="tabs-bar"></div>
+            <button class="tabsScrollButton" id="tabs-scroll-right" type="button" title="&#21521;&#21491;&#28378;&#21160;&#26631;&#31614;">&rsaquo;</button>
+          </div>
+          <div class="windowControls">
+            <button class="windowControl" id="win-minimize" type="button" title="最小化" aria-label="最小化">
+              <svg class="windowControlIcon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 8.5H12" />
+              </svg>
+            </button>
+            <button class="windowControl" id="win-maximize" type="button" title="最大化" aria-label="最大化">
+              <svg class="windowControlIcon iconMaximize" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="4" y="4" width="8" height="8" rx="0.6" />
+              </svg>
+              <svg class="windowControlIcon iconRestore" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 6.5V4.75C5 4.336 5.336 4 5.75 4H10.25C10.664 4 11 4.336 11 4.75V9.25C11 9.664 10.664 10 10.25 10H8.5" />
+                <path d="M4.75 6H9.25C9.664 6 10 6.336 10 6.75V11.25C10 11.664 9.664 12 9.25 12H4.75C4.336 12 4 11.664 4 11.25V6.75C4 6.336 4.336 6 4.75 6Z" />
+              </svg>
+            </button>
+            <button class="windowControl close" id="win-close" type="button" title="关闭" aria-label="关闭">
+              <svg class="windowControlIcon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 4L12 12" />
+                <path d="M12 4L4 12" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="notice hidden" id="notice"></div>
+
+        <section class="workspace">
+          <section class="homePane active" id="home-pane">
+            <div class="homeInner">
+              <div class="utilityRow">
+                <div class="utilityStatus" id="home-stats"></div>
+                <div class="utilityActions">
+                  <button class="darkAction small" id="home-add" type="button">添加账号</button>
+                  <button class="ghostAction small" id="refresh-status" type="button">刷新状态</button>
+                  <button class="ghostAction small" id="run-kick" type="button">踢设备</button>
+                  <button class="ghostAction small" id="check-cookies" type="button">检测 Cookie</button>
+                  <button class="ghostAction small" id="clear-cache" type="button">清理缓存</button>
+                </div>
+              </div>
+
+              <section class="tablePanel">
+                <div class="tableHeaderRow tableHead">
+                  <div>账号</div>
+                  <div>状态</div>
+                  <div>最后同步时间</div>
+                  <div>操作</div>
+                </div>
+                <div class="tableBody" id="home-account-table"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="browserStage" id="browser-stage">
+            <div class="browserViews" id="browser-views"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal hidden" id="import-modal">
+      <div class="modalCard">
+        <div class="modalHeader">
+          <div>
+            <p class="modalEyebrow">Cookie 导入</p>
+            <h2>添加豆包账号</h2>
+            <p class="modalDesc">支持文件导入或粘贴 JSON，导入后会自动读取账号信息并写入本地 SQLite。</p>
+          </div>
+          <button class="iconClose" id="close-import-modal" type="button">×</button>
+        </div>
+
+        <div class="modalBody">
+          <div class="modalQuickActions">
+            <button class="ghostAction large" id="open-login-browser" type="button">新浏览器登录</button>
+          </div>
+          <label class="uploadBox">
+            <input id="file-input" type="file" accept=".json,application/json" />
+            <strong>选择 Cookie JSON</strong>
+            <span>支持浏览器导出的 cookie 数组，或 { cookies: [...] } 结构</span>
+          </label>
+          <textarea id="cookie-json" placeholder="请粘贴 Cookie JSON"></textarea>
+          <div class="modalActions">
+            <button class="ghostAction large" id="import-test" type="button">导入测试 Cookie</button>
+            <button class="darkAction large" id="import-account" type="button">确认导入</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <template id="account-item-template">
+      <button class="accountItem" type="button">
+        <span class="avatarWrap">
+          <img class="avatar" alt="" />
+          <span class="avatarBadge"></span>
+        </span>
+        <div class="accountBody">
+          <strong class="accountName"></strong>
+          <span class="accountMeta"></span>
+        </div>
+        <span class="accountStatusDot"></span>
+      </button>
+    </template>
+
+    <template id="tab-template">
+      <button class="tabButton" type="button">
+        <span class="tabLeading"></span>
+        <span class="tabTitle"></span>
+        <span class="tabClose">×</span>
+      </button>
+    </template>
+
+    <script type="module" src="./shell.js"></script>
+  </body>
+</html>
